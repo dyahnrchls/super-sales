@@ -10,6 +10,7 @@ interface AvatarProps {
   bgTitle: string;
   widthTitle?: string;
   customClass?: string;
+  lazy?: boolean;
 }
 
 export const Avatar = ({
@@ -22,13 +23,17 @@ export const Avatar = ({
   bgTitle,
   widthTitle,
   customClass,
+  lazy,
 }: AvatarProps) => {
   return (
     <div className={`avatar-container ${customClass}`} style={{ top, right, left }}>
       <img
         className="cssanimation fadeInBottom avatar-img"
+        loading={lazy ? "lazy" : undefined}
         src={src}
         alt={alt}
+        width={288}
+        height={288}
       />
       <div
         className={`cssanimation fadeInBottom ${

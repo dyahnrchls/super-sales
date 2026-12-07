@@ -4,13 +4,17 @@ import { Header } from "./components/Header/Header";
 import { Avatar } from "./components/Avatar/Avatar";
 import { Star } from "./components/Star/Star";
 
+const catalogSrcSet = [640, 1024, 1600, 1940]
+  .map((w) => `${require(`./assets/images/catalog-${w}.webp`)} ${w}w`)
+  .join(", ");
+
 function App() {
   return (
     <div className="app">
       <header className="app-header">
         <Header />
       </header>
-      <div className="container">
+      <main className="container">
         <div className="w-3/4 flex flex-col gap-6 relative">
           <div className="flex flex-col">
             <Star top={-50} left={-10} />
@@ -61,12 +65,19 @@ function App() {
           <div className="w-full relative">
             <img
               className="cssanimation fadeInBottom border rounded-2xl relative border-border-dark"
-              src={require("./assets/images/catalog.jpg")}
+              src={require("./assets/images/catalog-1024.webp")}
+              // Keep srcSet/sizes in sync with the preload in public/index.html
+              srcSet={catalogSrcSet}
+              sizes="75vw"
+              width={1940}
+              height={1398}
               alt="catalog"
+              // React 18 only passes the lowercase attribute through cleanly
+              {...{ fetchpriority: "high" }}
             />
             <Avatar
               alt="people1"
-              src={require("./assets/images/people_1.png")}
+              src={require("./assets/images/people_1.webp")}
               bgTitle="bg-success"
               title="Client"
               top={"10%"}
@@ -74,22 +85,24 @@ function App() {
             />
             <Avatar
               alt="people2"
-              src={require("./assets/images/people_2.png")}
+              src={require("./assets/images/people_2.webp")}
               bgTitle="bg-info"
               title="Sales"
               top={"50%"}
               left={-50}
               customClass="hide-image"
+              lazy
             />
             <Avatar
               alt="people3"
-              src={require("./assets/images/people_3.png")}
+              src={require("./assets/images/people_3.webp")}
               bgTitle="bg-warning"
               title="Sales Manager"
               top={"70%"}
               right={-50}
               widthTitle="w-40"
               customClass="hide-image"
+              lazy
             />
           </div>
           <p className="text-2xl text-primary">Trusted by leading companies</p>
@@ -100,13 +113,17 @@ function App() {
               <img
                 key={index}
                 alt={`company_${index + 1}`}
-                src={require(`./assets/images/company_${index + 1}.png`)}
-                className="h-16"
+                // loading must come before src so the browser sees it in time
+                loading="lazy"
+                src={require(`./assets/images/company_${index + 1}.webp`)}
+                width={416}
+                height={136}
+                className="h-16 w-auto"
               />
             ))}
           </div>
         </div>
-      </div>
+      </main>
     </div>
   );
 }
