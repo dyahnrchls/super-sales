@@ -1,26 +1,26 @@
 # Super Sales 🛍️
 
-**An e-commerce storefront built for speed and accessibility.**
+**A landing page for field sales software, built for speed and accessibility.**
 
 🔗 **Live:** [super-sales-pi.vercel.app](https://super-sales-pi.vercel.app)
 
-<!-- TODO: add a screenshot: save it as docs/screenshot.png -->
-![Super Sales storefront](docs/screenshot.jpg)
+![Super Sales landing page](docs/screenshot.jpg)
 
 ## About
 
-A small storefront I built to practise the things that make a shop feel fast: quick first load, a layout that holds still while it loads, and pages that work with a keyboard and a screen reader. Core Web Vitals and Lighthouse scores were the brief.
+A responsive, single-page marketing site for Supersales, a field sales app. I used it to practise what makes a page feel fast: a quick first load, a layout that holds still while it loads, and accessible markup.
 
 ## Features
 
-<!-- TODO: check these against what the app actually has, and edit -->
-- Product listing with a responsive grid that works from phone to desktop
-- Accessible markup: semantic HTML, alt text and visible focus states
-- Built-in Web Vitals reporting (`web-vitals`) to track loading performance
+- Responsive layout from phone to desktop, with a scrolling logo banner on small screens
+- CSS entrance animations and animated SVG stars
+- Responsive WebP hero image, preloaded so it shows up early
+- Self-hosted fonts, lazy-loaded logos and long-lived caching for static files
+- Semantic landmarks, alt text and label colours that meet WCAG AA contrast for large text
 
 ## Lighthouse
 
-<!-- TODO: run Lighthouse on the live site and fill in the scores -->
+<!-- TODO: after deploying, run Lighthouse (mobile) on the live site and fill in the median scores -->
 | Performance | Accessibility | Best practices | SEO |
 | --- | --- | --- | --- |
 | – | – | – | – |
@@ -32,7 +32,6 @@ A small storefront I built to practise the things that make a shop feel fast: qu
 | UI | React 18, TypeScript |
 | Styling | Tailwind CSS 3, PostCSS, Autoprefixer |
 | Testing | React Testing Library, Jest |
-| Performance | web-vitals |
 | Hosting | Vercel |
 
 ## Run it locally

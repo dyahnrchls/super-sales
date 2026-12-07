@@ -7,7 +7,7 @@
     <meta name="theme-color" content="#000000" />
     <meta
       name="description"
-      content="Web site created using create-react-app"
+      content="Supersales is field sales software for humans: a sleek, easy-to-navigate app that helps your team perform at the highest level."
     />
     <link rel="apple-touch-icon" href="%PUBLIC_URL%/logo192.png" />
     <!--
@@ -24,7 +24,19 @@
       work correctly both with client-side routing and a non-root public URL.
       Learn how to configure a non-root public URL by running `npm run build`.
     -->
-    <title>React App</title>
+    <!-- Start fetching the hero image and fonts before the JS/CSS is parsed.
+         imagesrcset/imagesizes must match the hero <img> in src/App.tsx. -->
+    <link
+      rel="preload"
+      as="image"
+      type="image/webp"
+      imagesrcset="<%= require('../src/assets/images/catalog-640.webp') %> 640w, <%= require('../src/assets/images/catalog-1024.webp') %> 1024w, <%= require('../src/assets/images/catalog-1600.webp') %> 1600w, <%= require('../src/assets/images/catalog-1940.webp') %> 1940w"
+      imagesizes="75vw"
+      fetchpriority="high"
+    />
+    <link rel="preload" as="font" type="font/woff2" href="<%= require('../src/assets/fonts/pt-sans-latin-400.woff2') %>" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="<%= require('../src/assets/fonts/pt-sans-latin-700.woff2') %>" crossorigin />
+    <title>Super Sales</title>
   </head>
   <body>
     <noscript>You need to enable JavaScript to run this app.</noscript>

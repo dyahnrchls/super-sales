@@ -5,7 +5,9 @@ export const Header = () => {
         <a href="/" className="flex items-center space-x-3 rtl:space-x-reverse">
           <img
             src={require("../../assets/images/logo.png")}
-            className="h-5"
+            className="h-5 w-auto"
+            width={576}
+            height={88}
             alt="super-sales-logo"
           />
         </a>
