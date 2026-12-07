@@ -8,6 +8,8 @@
 
 .container {
   @apply pb-4 mt-36 gap-6 flex flex-col items-center max-w-full;
+  /* Decorative stars stick out past the edge; don't let them widen the page */
+  overflow-x: clip;
 }
 
 .cssanimation,

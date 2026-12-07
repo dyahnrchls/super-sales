@@ -1,4 +1,21 @@
+import { useEffect, useRef, useState } from "react";
+
 export const Header = () => {
+  const [isOpen, setIsOpen] = useState(false);
+  const toggleRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setIsOpen(false);
+        toggleRef.current?.focus();
+      }
+    };
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, [isOpen]);
+
   return (
     <nav className="bg-white fixed w-full top-0 start-0  dark:border-gray-600 z-[100]">
       <div className="max-w-screen-xl flex flex-wrap items-center justify-between mx-auto p-4">
@@ -22,13 +39,16 @@ export const Header = () => {
             Try for free
           </button>
           <button
-            data-collapse-toggle="navbar-sticky"
+            ref={toggleRef}
+            onClick={() => setIsOpen((open) => !open)}
             type="button"
             className="inline-flex items-center p-2 w-10 h-10 justify-center text-sm text-gray-500 rounded-lg md:hidden hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-gray-200 dark:text-gray-400 dark:hover:bg-gray-100 dark:focus:ring-gray-600"
             aria-controls="navbar-sticky"
-            aria-expanded="false"
+            aria-expanded={isOpen}
           >
-            <span className="sr-only">Open main menu</span>
+            <span className="sr-only">
+              {isOpen ? "Close main menu" : "Open main menu"}
+            </span>
             <svg
               width="40"
               height="40"
@@ -44,14 +64,16 @@ export const Header = () => {
           </button>
         </div>
         <div
-          className="items-center justify-between hidden w-full md:flex md:w-auto md:order-1"
+          className={`${
+            isOpen ? "block" : "hidden"
+          } items-center justify-between w-full md:flex md:w-auto md:order-1`}
           id="navbar-sticky"
         >
-          <ul className="flex flex-col p-4 md:p-0 mt-4 font-medium border border-gray-100 rounded-lg bg-gray-50 md:space-x-8 rtl:space-x-reverse md:flex-row md:mt-0 md:border-0 md:bg-white dark:border-gray-700">
+          <ul className="flex flex-col gap-4 md:gap-0 p-4 md:p-0 mt-4 font-medium border border-gray-100 rounded-lg bg-gray-50 md:space-x-8 rtl:space-x-reverse md:flex-row md:mt-0 md:border-0 md:bg-white dark:border-gray-700">
             <li>
               <a
                 href="/"
-                className="header-text border-border-dark px-6 py-2 rounded-full"
+                className="header-text inline-block md:inline border-border-dark px-6 py-2 rounded-full"
                 style={{
                   borderWidth: "1px 1px 6px 1px",
                 }}

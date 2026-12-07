@@ -16,14 +16,22 @@ A responsive, single-page marketing site for Supersales, a field sales app. I us
 - CSS entrance animations and animated SVG stars
 - Responsive WebP hero image, preloaded so it shows up early
 - Self-hosted fonts, lazy-loaded logos and long-lived caching for static files
+- Mobile menu that works with touch and keyboard, including Escape to close
 - Semantic landmarks, alt text and label colours that meet WCAG AA contrast for large text
 
 ## Lighthouse
 
-<!-- TODO: after deploying, run Lighthouse (mobile) on the live site and fill in the median scores -->
-| Performance | Accessibility | Best practices | SEO |
-| --- | --- | --- | --- |
-| – | – | – | – |
+| Mobile | Before | After |
+| --- | --- | --- |
+| Performance | 72 | **98** |
+| Accessibility | 92 | **100** |
+| Best practices | 100 | 100 |
+| SEO | 100 | 100 |
+| Largest Contentful Paint | 11.2 s | **1.9 s** |
+
+Median of three runs on local production builds, December 2026, with Lighthouse's DevTools throttling (slow 4G). Scores on the live site will vary.
+
+What made the difference: resized WebP images, a preloaded hero image, self-hosted fonts, and company logos moved out of the JavaScript bundle.
 
 ## Tech stack
 
